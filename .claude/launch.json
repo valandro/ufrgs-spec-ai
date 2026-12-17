@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-ai004",
+      "runtimeExecutable": "AI004-aprendizado-maquina-supervisionado/dashboard/.venv/bin/python",
+      "runtimeArgs": ["-m", "streamlit", "run", "AI004-aprendizado-maquina-supervisionado/dashboard/app.py",
+                      "--server.headless", "true", "--server.port", "8501",
+                      "--browser.gatherUsageStats", "false"],
+      "port": 8501
+    }
+  ]
+}

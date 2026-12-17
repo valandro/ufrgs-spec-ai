@@ -1,0 +1,17 @@
+IA004 - Aprendizado de Máquina Supervisionado
+Entrega Parcial - Pipeline de Modelagem Preditiva
+Aluno: Lucas Valandro da Rocha
+
+NOTEBOOK (Google Colab)
+https://colab.research.google.com/drive/1ew8w1ep4oHjXkUx8jyzpAs3gZmBHOxYS?usp=sharing
+
+DATASET
+SINASC - Sistema de Informações sobre Nascidos Vivos (Ministério da Saúde / OpenDataSUS), ano 2024,
+recorte de mães residentes no Rio Grande do Sul.
+Página do dataset: https://opendatasus.saude.gov.br/dataset/sistema-de-informacao-sobre-nascidos-vivos-sinasc
+Download direto (CSV nacional compactado, ~92 MB): https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2024_csv.zip
+
+OBSERVAÇÃO
+O notebook baixa o arquivo automaticamente na primeira execução e filtra o recorte do RS,
+sem necessidade de autenticação ou upload manual. Basta executar com "Ambiente de execução >
+Reiniciar e executar tudo".

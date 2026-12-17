@@ -1,0 +1,668 @@
+{
+  "parcial": {
+    "alvo": {
+      "adequado": 100864,
+      "baixo_peso": 11122,
+      "pct_baixo_peso": 9.93
+    },
+    "mann_whitney": [
+      {
+        "variavel": "IDADEMAE",
+        "media_adequado": 28.72,
+        "media_baixo_peso": 29.24,
+        "p_valor": 3.5e-12,
+        "efeito_r": 0.045,
+        "porte": "desprezível",
+        "direcao": "maior no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "QTDPARTCES",
+        "media_adequado": 0.44,
+        "media_baixo_peso": 0.39,
+        "p_valor": 1e-15,
+        "efeito_r": 0.042,
+        "porte": "desprezível",
+        "direcao": "menor no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "QTDFILMORT",
+        "media_adequado": 0.27,
+        "media_baixo_peso": 0.33,
+        "p_valor": 2.8e-15,
+        "efeito_r": 0.036,
+        "porte": "desprezível",
+        "direcao": "maior no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "IDADEPAI",
+        "media_adequado": 32.36,
+        "media_baixo_peso": 32.85,
+        "p_valor": 6.1e-05,
+        "efeito_r": 0.034,
+        "porte": "desprezível",
+        "direcao": "maior no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "QTDFILVIVO",
+        "media_adequado": 0.91,
+        "media_baixo_peso": 0.9,
+        "p_valor": 3.7e-08,
+        "efeito_r": 0.033,
+        "porte": "desprezível",
+        "direcao": "menor no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "MESPRENAT",
+        "media_adequado": 2.36,
+        "media_baixo_peso": 2.41,
+        "p_valor": 0.00073,
+        "efeito_r": 0.021,
+        "porte": "desprezível",
+        "direcao": "maior no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "QTDPARTNOR",
+        "media_adequado": 0.5,
+        "media_baixo_peso": 0.55,
+        "p_valor": 0.00079,
+        "efeito_r": 0.017,
+        "porte": "desprezível",
+        "direcao": "maior no baixo peso",
+        "significativo": true
+      },
+      {
+        "variavel": "QTDGESTANT",
+        "media_adequado": 1.17,
+        "media_baixo_peso": 1.22,
+        "p_valor": 0.37,
+        "efeito_r": 0.006,
+        "porte": "desprezível",
+        "direcao": "menor no baixo peso",
+        "significativo": false
+      }
+    ],
+    "qui_quadrado": [
+      {
+        "variavel": "GRAVIDEZ",
+        "qui2": 8376.6,
+        "gl": 3,
+        "p_valor": 0.0,
+        "v_cramer": 0.306,
+        "porte": "médio",
+        "significativo": true
+      },
+      {
+        "variavel": "SEXO",
+        "qui2": 118.4,
+        "gl": 2,
+        "p_valor": 1.9e-26,
+        "v_cramer": 0.036,
+        "porte": "desprezível",
+        "significativo": true
+      },
+      {
+        "variavel": "ESCMAE",
+        "qui2": 66.3,
+        "gl": 5,
+        "p_valor": 6.1e-13,
+        "v_cramer": 0.027,
+        "porte": "desprezível",
+        "significativo": true
+      },
+      {
+        "variavel": "OCUPACAO",
+        "qui2": 39.0,
+        "gl": 13,
+        "p_valor": 0.0002,
+        "v_cramer": 0.021,
+        "porte": "desprezível",
+        "significativo": true
+      },
+      {
+        "variavel": "ESTCIVMAE",
+        "qui2": 31.4,
+        "gl": 5,
+        "p_valor": 7.8e-06,
+        "v_cramer": 0.019,
+        "porte": "desprezível",
+        "significativo": true
+      },
+      {
+        "variavel": "RACACORMAE",
+        "qui2": 30.5,
+        "gl": 5,
+        "p_valor": 1.2e-05,
+        "v_cramer": 0.018,
+        "porte": "desprezível",
+        "significativo": true
+      },
+      {
+        "variavel": "RESIDE_CAPITAL",
+        "qui2": 3.8,
+        "gl": 1,
+        "p_valor": 0.051,
+        "v_cramer": 0.007,
+        "porte": "desprezível",
+        "significativo": false
+      }
+    ],
+    "cv": [
+      {
+        "modelo": "Logistic Regression",
+        "auc_treino": 0.6519,
+        "auc_validacao": 0.646,
+        "f1_treino": 0.2683,
+        "f1_validacao": 0.268
+      },
+      {
+        "modelo": "Decision Tree",
+        "auc_treino": 0.6432,
+        "auc_validacao": 0.6316,
+        "f1_treino": 0.2589,
+        "f1_validacao": 0.2464
+      },
+      {
+        "modelo": "Naive Bayes",
+        "auc_treino": 0.6301,
+        "auc_validacao": 0.6217,
+        "f1_treino": 0.2783,
+        "f1_validacao": 0.2753
+      },
+      {
+        "modelo": "Random Forest",
+        "auc_treino": 0.9974,
+        "auc_validacao": 0.6129,
+        "f1_treino": 0.9202,
+        "f1_validacao": 0.233
+      },
+      {
+        "modelo": "KNN",
+        "auc_treino": 0.8618,
+        "auc_validacao": 0.5802,
+        "f1_treino": 0.1376,
+        "f1_validacao": 0.0774
+      }
+    ],
+    "teste": {
+      "modelo": "Logistic Regression",
+      "auc": 0.6525,
+      "precisao": 0.66,
+      "recall": 0.17,
+      "f1": 0.27
+    }
+  },
+  "final": {
+    "mi": {
+      "GRAVIDEZ": 25.01,
+      "IDADEMAE": 0.828,
+      "MESPRENAT": 0.809,
+      "QTDFILVIVO": 0.749,
+      "QTDGESTANT": 0.69,
+      "IDADEPAI": 0.636,
+      "SEXO": 0.528,
+      "QTDPARTCES": 0.482,
+      "QTDFILMORT": 0.463,
+      "ESCMAE": 0.318,
+      "OCUPACAO": 0.15,
+      "ESTCIVMAE": 0.147,
+      "RACACORMAE": 0.14,
+      "QTDPARTNOR": 0.109,
+      "RESIDE_CAPITAL": 0.016
+    },
+    "rf": {
+      "GRAVIDEZ": 0.7636,
+      "IDADEMAE": 0.0424,
+      "IDADEPAI": 0.0323,
+      "MESPRENAT": 0.0261,
+      "OCUPACAO": 0.0235,
+      "ESCMAE": 0.0148,
+      "ESTCIVMAE": 0.0139,
+      "QTDFILVIVO": 0.0136,
+      "QTDGESTANT": 0.0134,
+      "SEXO": 0.0123,
+      "QTDFILMORT": 0.0106,
+      "QTDPARTCES": 0.0101,
+      "RACACORMAE": 0.0097,
+      "QTDPARTNOR": 0.0087,
+      "RESIDE_CAPITAL": 0.005
+    },
+    "rfe": {
+      "GRAVIDEZ": 1.0,
+      "SEXO": 2.0,
+      "OCUPACAO": 5.0,
+      "MESPRENAT": 7.0,
+      "ESCMAE": 8.0,
+      "RESIDE_CAPITAL": 9.0,
+      "RACACORMAE": 11.0,
+      "ESTCIVMAE": 13.0,
+      "IDADEPAI": 23.0,
+      "IDADEMAE": 28.0,
+      "QTDFILVIVO": 30.0,
+      "QTDPARTNOR": 32.0,
+      "QTDFILMORT": 37.0,
+      "QTDGESTANT": 38.0,
+      "QTDPARTCES": 39.0
+    },
+    "spearman": {
+      "MI x RF": 0.74,
+      "MI x RFE": 0.07,
+      "RF x RFE": 0.4
+    },
+    "postos": {
+      "GRAVIDEZ": {
+        "MI": 1,
+        "RF": 1,
+        "RFE": 1,
+        "media": 1.0
+      },
+      "MESPRENAT": {
+        "MI": 3,
+        "RF": 4,
+        "RFE": 4,
+        "media": 3.7
+      },
+      "IDADEMAE": {
+        "MI": 2,
+        "RF": 2,
+        "RFE": 10,
+        "media": 4.7
+      },
+      "IDADEPAI": {
+        "MI": 6,
+        "RF": 3,
+        "RFE": 9,
+        "media": 6.0
+      },
+      "OCUPACAO": {
+        "MI": 11,
+        "RF": 5,
+        "RFE": 3,
+        "media": 6.3
+      },
+      "SEXO": {
+        "MI": 7,
+        "RF": 10,
+        "RFE": 2,
+        "media": 6.3
+      },
+      "ESCMAE": {
+        "MI": 10,
+        "RF": 6,
+        "RFE": 5,
+        "media": 7.0
+      },
+      "QTDFILVIVO": {
+        "MI": 4,
+        "RF": 8,
+        "RFE": 11,
+        "media": 7.7
+      },
+      "ESTCIVMAE": {
+        "MI": 12,
+        "RF": 7,
+        "RFE": 8,
+        "media": 9.0
+      },
+      "QTDGESTANT": {
+        "MI": 5,
+        "RF": 9,
+        "RFE": 14,
+        "media": 9.3
+      },
+      "QTDFILMORT": {
+        "MI": 9,
+        "RF": 11,
+        "RFE": 13,
+        "media": 11.0
+      },
+      "RACACORMAE": {
+        "MI": 13,
+        "RF": 13,
+        "RFE": 7,
+        "media": 11.0
+      },
+      "QTDPARTCES": {
+        "MI": 8,
+        "RF": 12,
+        "RFE": 15,
+        "media": 11.7
+      },
+      "RESIDE_CAPITAL": {
+        "MI": 15,
+        "RF": 15,
+        "RFE": 6,
+        "media": 12.0
+      },
+      "QTDPARTNOR": {
+        "MI": 14,
+        "RF": 14,
+        "RFE": 12,
+        "media": 13.3
+      }
+    },
+    "selecao": [
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "Todos 15",
+        "auc": 0.6536,
+        "pr_auc": 0.2799,
+        "d_auc": 0.0,
+        "d_auc_dp": 0.0,
+        "d_pr": 0.0,
+        "d_pr_dp": 0.0
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "MI 13",
+        "auc": 0.6529,
+        "pr_auc": 0.2782,
+        "d_auc": -0.0007,
+        "d_auc_dp": 0.0013,
+        "d_pr": -0.0017,
+        "d_pr_dp": 0.0016
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "RF 13",
+        "auc": 0.6537,
+        "pr_auc": 0.2797,
+        "d_auc": 0.0001,
+        "d_auc_dp": 0.001,
+        "d_pr": -0.0002,
+        "d_pr_dp": 0.001
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "RFE 13",
+        "auc": 0.6543,
+        "pr_auc": 0.2807,
+        "d_auc": 0.0007,
+        "d_auc_dp": 0.001,
+        "d_pr": 0.0008,
+        "d_pr_dp": 0.0017
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "Consenso 13",
+        "auc": 0.6537,
+        "pr_auc": 0.2797,
+        "d_auc": 0.0001,
+        "d_auc_dp": 0.001,
+        "d_pr": -0.0002,
+        "d_pr_dp": 0.001
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "MI 9",
+        "auc": 0.6482,
+        "pr_auc": 0.2763,
+        "d_auc": -0.0055,
+        "d_auc_dp": 0.0038,
+        "d_pr": -0.0036,
+        "d_pr_dp": 0.0029
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "RF 9",
+        "auc": 0.6482,
+        "pr_auc": 0.2754,
+        "d_auc": -0.0054,
+        "d_auc_dp": 0.0037,
+        "d_pr": -0.0045,
+        "d_pr_dp": 0.0035
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "RFE 9",
+        "auc": 0.6276,
+        "pr_auc": 0.264,
+        "d_auc": -0.0261,
+        "d_auc_dp": 0.007,
+        "d_pr": -0.0159,
+        "d_pr_dp": 0.0054
+      },
+      {
+        "modelo": "Gradient Boosting",
+        "conjunto": "Consenso 9",
+        "auc": 0.6502,
+        "pr_auc": 0.2759,
+        "d_auc": -0.0034,
+        "d_auc_dp": 0.0017,
+        "d_pr": -0.004,
+        "d_pr_dp": 0.0021
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "Todos 15",
+        "auc": 0.6458,
+        "pr_auc": 0.2752,
+        "d_auc": 0.0,
+        "d_auc_dp": 0.0,
+        "d_pr": 0.0,
+        "d_pr_dp": 0.0
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "MI 13",
+        "auc": 0.6437,
+        "pr_auc": 0.2738,
+        "d_auc": -0.0021,
+        "d_auc_dp": 0.0007,
+        "d_pr": -0.0014,
+        "d_pr_dp": 0.0007
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "RF 13",
+        "auc": 0.6448,
+        "pr_auc": 0.2748,
+        "d_auc": -0.001,
+        "d_auc_dp": 0.0012,
+        "d_pr": -0.0004,
+        "d_pr_dp": 0.0026
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "RFE 13",
+        "auc": 0.6459,
+        "pr_auc": 0.2756,
+        "d_auc": 0.0001,
+        "d_auc_dp": 0.0003,
+        "d_pr": 0.0004,
+        "d_pr_dp": 0.0009
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "Consenso 13",
+        "auc": 0.6448,
+        "pr_auc": 0.2748,
+        "d_auc": -0.001,
+        "d_auc_dp": 0.0012,
+        "d_pr": -0.0004,
+        "d_pr_dp": 0.0026
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "MI 9",
+        "auc": 0.6354,
+        "pr_auc": 0.2694,
+        "d_auc": -0.0104,
+        "d_auc_dp": 0.0032,
+        "d_pr": -0.0058,
+        "d_pr_dp": 0.0042
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "RF 9",
+        "auc": 0.6369,
+        "pr_auc": 0.2699,
+        "d_auc": -0.0089,
+        "d_auc_dp": 0.0018,
+        "d_pr": -0.0053,
+        "d_pr_dp": 0.0032
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "RFE 9",
+        "auc": 0.6272,
+        "pr_auc": 0.2639,
+        "d_auc": -0.0186,
+        "d_auc_dp": 0.0039,
+        "d_pr": -0.0113,
+        "d_pr_dp": 0.0043
+      },
+      {
+        "modelo": "Regressão Logística",
+        "conjunto": "Consenso 9",
+        "auc": 0.641,
+        "pr_auc": 0.271,
+        "d_auc": -0.0048,
+        "d_auc_dp": 0.0037,
+        "d_pr": -0.0042,
+        "d_pr_dp": 0.0032
+      }
+    ],
+    "selecao_aceitos": [
+      "RF 13",
+      "RFE 13",
+      "Consenso 13"
+    ],
+    "selecao_escolhido": "RFE 13",
+    "selecao_fora": [
+      "QTDGESTANT",
+      "QTDPARTCES"
+    ],
+    "cv": [
+      {
+        "modelo": "Gradient Boosting",
+        "auc_treino": 0.6714,
+        "acuracia": 0.9091,
+        "acuracia_dp": 0.0017,
+        "precisao": 0.6671,
+        "precisao_dp": 0.0368,
+        "recall": 0.1689,
+        "recall_dp": 0.0108,
+        "f1": 0.2694,
+        "f1_dp": 0.0156,
+        "auc": 0.6555,
+        "auc_dp": 0.0078
+      },
+      {
+        "modelo": "AdaBoost",
+        "auc_treino": 0.6512,
+        "acuracia": 0.9087,
+        "acuracia_dp": 0.0016,
+        "precisao": 0.6568,
+        "precisao_dp": 0.033,
+        "recall": 0.1702,
+        "recall_dp": 0.0101,
+        "f1": 0.2702,
+        "f1_dp": 0.0147,
+        "auc": 0.648,
+        "auc_dp": 0.0088
+      },
+      {
+        "modelo": "Regressão Logística",
+        "auc_treino": 0.651,
+        "acuracia": 0.909,
+        "acuracia_dp": 0.0017,
+        "precisao": 0.6654,
+        "precisao_dp": 0.0358,
+        "recall": 0.1681,
+        "recall_dp": 0.0104,
+        "f1": 0.2683,
+        "f1_dp": 0.0152,
+        "auc": 0.6473,
+        "auc_dp": 0.0058
+      },
+      {
+        "modelo": "Árvore de Decisão",
+        "auc_treino": 0.6441,
+        "acuracia": 0.9087,
+        "acuracia_dp": 0.0016,
+        "precisao": 0.6573,
+        "precisao_dp": 0.0331,
+        "recall": 0.1693,
+        "recall_dp": 0.0101,
+        "f1": 0.2691,
+        "f1_dp": 0.0148,
+        "auc": 0.6366,
+        "auc_dp": 0.0079
+      },
+      {
+        "modelo": "Naive Bayes",
+        "auc_treino": 0.6283,
+        "acuracia": 0.8927,
+        "acuracia_dp": 0.0035,
+        "precisao": 0.4196,
+        "precisao_dp": 0.0324,
+        "recall": 0.2057,
+        "recall_dp": 0.0126,
+        "f1": 0.2757,
+        "f1_dp": 0.0155,
+        "auc": 0.6216,
+        "auc_dp": 0.0107
+      },
+      {
+        "modelo": "Random Forest",
+        "auc_treino": 0.9968,
+        "acuracia": 0.8989,
+        "acuracia_dp": 0.0016,
+        "precisao": 0.4745,
+        "precisao_dp": 0.0236,
+        "recall": 0.1581,
+        "recall_dp": 0.0111,
+        "f1": 0.237,
+        "f1_dp": 0.0137,
+        "auc": 0.6092,
+        "auc_dp": 0.0101
+      },
+      {
+        "modelo": "KNN",
+        "auc_treino": 0.8618,
+        "acuracia": 0.9026,
+        "acuracia_dp": 0.0009,
+        "precisao": 0.6044,
+        "precisao_dp": 0.0548,
+        "recall": 0.0564,
+        "recall_dp": 0.0087,
+        "f1": 0.103,
+        "f1_dp": 0.0147,
+        "auc": 0.5803,
+        "auc_dp": 0.0102
+      }
+    ],
+    "friedman": {
+      "qui2": 57.0,
+      "p_impresso": "0.000000",
+      "n_folds": 10,
+      "n_modelos": 7
+    },
+    "wilcoxon": {
+      "modelo_a": "Gradient Boosting",
+      "modelo_b": "AdaBoost",
+      "W": 2.0,
+      "p": 0.005859
+    },
+    "busca": {
+      "parametros": {
+        "clf__learning_rate": 0.0532,
+        "clf__max_depth": 3,
+        "clf__max_features": 0.5,
+        "clf__min_samples_leaf": 100,
+        "clf__n_estimators": 200,
+        "clf__subsample": 0.6,
+        "selector__k": 15
+      },
+      "auc_cv": 0.6563,
+      "auc_cv_dp": 0.0054,
+      "auc_treino": 0.6741
+    }
+  }
+}

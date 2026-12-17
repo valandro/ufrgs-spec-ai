@@ -1,0 +1,9 @@
+# Mesmas versões do notebook final: o modelo salvo só carrega com o scikit-learn usado no treino.
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.0.2
+scipy
+joblib
+plotly
+lxml          # leitura das tabelas HTML salvas nos notebooks (extrair_resultados.py)
+streamlit
