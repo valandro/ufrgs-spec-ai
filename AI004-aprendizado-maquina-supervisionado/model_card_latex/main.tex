@@ -1,0 +1,29 @@
+% =============================================================================
+% Model Card — estrutura base
+% Template: "Model Card — Guia e Template" (IA004, UFRGS), baseado em
+% Mitchell et al. (2019), Model Cards for Model Reporting.
+%
+% Compilar:  latexmk -pdf main.tex     (ou no Overleaf: compilador pdfLaTeX)
+% Cada seção fica em secoes/NN-*.tex. As orientações do template estão como
+% comentários (%) no início de cada seção e não aparecem no PDF.
+% Use \pendente{...} para marcar o que ainda falta preencher.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\input{preambulo}
+
+\begin{document}
+
+\input{secoes/00-identificacao}
+\input{secoes/01-model-details}
+\input{secoes/02-intended-use}
+\input{secoes/03-factors}
+\input{secoes/04-metrics}
+\input{secoes/05-evaluation-data}
+\input{secoes/06-training-data}
+\input{secoes/07-quantitative-analyses}
+\input{secoes/08-ethical-considerations}
+\input{secoes/09-caveats-recommendations}
+
+\printbibliography[title={Referências}]
+
+\end{document}

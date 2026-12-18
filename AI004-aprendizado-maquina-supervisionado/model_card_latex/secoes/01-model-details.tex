@@ -1,0 +1,64 @@
+% =============================================================================
+% 1. Model Details
+% Informações básicas de identificação: quem criou, quando, qual versão e
+% como obter mais detalhes ou enviar perguntas.
+% Itens esperados:
+%   - Pessoa ou organização responsável
+%   - Data de criação ou publicação
+%   - Versão e diferenças em relação a versões anteriores
+%   - Tipo de modelo e arquitetura resumida
+%   - Algoritmo de treino, parâmetros relevantes, restrições de fairness
+%     aplicadas e features utilizadas
+%   - Referência a artigo, documentação técnica ou recurso
+%   - Detalhes de citação
+%   - Licença de uso
+%   - Canal de contato
+% =============================================================================
+\section{Model Details}
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.2cm}X@{}}
+  \toprule
+  Responsável &
+    Lucas Valandro da Rocha. Disciplina IA004 --- Aprendizado de Máquina Supervisionado,
+    Especialização em IA Avançada, UFRGS, 2026/2. \\
+  Data & 18/12/2026. \\
+  Versão &
+    1.0, a primeira versão publicada. Substitui o modelo de referência da Entrega Parcial
+    (Regressão Logística sem otimização, AUC-ROC de 0,646 na validação cruzada). \\
+  Tipo de modelo &
+    Classificador binário de risco: Gradient Boosting de árvores de decisão. A saída é a
+    probabilidade de o bebê nascer com baixo peso (menos de 2.500\,g). O modelo é um
+    \var{Pipeline} do scikit-learn com três etapas, ajustadas só com dados de treino: seleção
+    de atributos (RFE), pré-processamento e classificador. \\
+  Algoritmo e parâmetros &
+    \var{GradientBoostingClassifier} (scikit-learn 1.6.1), com hiperparâmetros escolhidos por
+    \var{RandomizedSearchCV} (20 combinações, 5 folds, maximizando a AUC-ROC):
+    \var{learning_rate} = 0,0532; \var{n_estimators} = 200; \var{max_depth} = 3;
+    \var{min_samples_leaf} = 100; \var{subsample} = 0,6; \var{max_features} = 0,5.
+    Semente fixa (\var{SEED = 42}) em todos os elementos aleatórios. \\
+  Restrições de fairness &
+    Nenhuma restrição de fairness foi aplicada no treinamento. \\
+  Features utilizadas &
+    15 atributos conhecidos durante o pré-natal (a busca manteve todos: \var{selector__k} = 15).
+    \emph{Mãe:} \var{IDADEMAE}, \var{ESTCIVMAE}, \var{ESCMAE}, \var{RACACORMAE}, \var{OCUPACAO},
+    \var{RESIDE_CAPITAL}. \emph{Pai:} \var{IDADEPAI}.
+    \emph{Histórico obstétrico:} \var{QTDFILVIVO}, \var{QTDFILMORT}, \var{QTDGESTANT},
+    \var{QTDPARTNOR}, \var{QTDPARTCES}. \emph{Gestação atual:} \var{MESPRENAT}, \var{GRAVIDEZ},
+    \var{SEXO}. \\
+  Documentação &
+    Notebooks, artefatos e modelo serializado (\var{modelo_final.joblib}) no repositório
+    \url{https://github.com/valandro/ufrgs-spec-ai}, pasta
+    \var{AI004-aprendizado-maquina-supervisionado}.
+    Para carregar o modelo: scikit-learn 1.6.1 e a classe \var{SeletorDeAtributos} definida
+    antes do \var{joblib.load}. \\
+  Citação &
+    Rocha, L. V. da (2026). \emph{Risco de baixo peso ao nascer a partir do pré-natal
+    (SINASC RS 2024)}, versão 1.0. Trabalho da disciplina IA004, Especialização em IA
+    Avançada, UFRGS. \\
+  Licença &
+    Uso acadêmico, restrito a fins educacionais. O modelo não foi validado para uso clínico. \\
+  Contato &
+    Issues do repositório no GitHub: \\ & \url{https://github.com/valandro/ufrgs-spec-ai/issues} \\
+  \bottomrule
+\end{xltabular}}

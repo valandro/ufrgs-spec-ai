@@ -1,0 +1,53 @@
+% =============================================================================
+% 2. Intended Use
+% O que o modelo foi projetado para fazer, quem são os usuários e quais usos
+% estão fora do escopo.
+% =============================================================================
+\section{Intended Use}
+
+% Tarefas e contextos para os quais o modelo foi desenvolvido.
+% Seja específico quanto ao escopo (uso geral ou domínio específico?).
+\subsection{Usos primários previstos}
+O modelo estima, para cada gestação, a probabilidade de o bebê nascer com baixo peso
+(menos de 2.500\,g, critério da OMS), usando só informações conhecidas durante o pré-natal.
+O escopo é específico: gestantes residentes no Rio Grande do Sul, com o perfil dos nascidos
+vivos registrados no SINASC em 2024. Usos previstos:
+\begin{itemize}
+  \item \textbf{Apoio à triagem no pré-natal:} ordenar as gestantes pelo risco estimado, para
+        priorizar acompanhamento mais próximo. A decisão final cabe a um profissional de saúde.
+  \item \textbf{Estudo acadêmico:} investigar quais informações do pré-natal se associam ao
+        baixo peso ao nascer no RS e quanto delas é possível prever sem dados do parto.
+\end{itemize}
+A saída serve para \emph{ordenar} gestantes, e não como risco absoluto: a calibração das
+probabilidades não foi avaliada.
+
+% Perfil de quem deve usar o modelo (entretenimento, hobbyistas,
+% profissionais especializados, soluções corporativas).
+\subsection{Usuários primários previstos}
+\begin{itemize}
+  \item \textbf{Profissionais e gestores da atenção primária à saúde}, como apoio à decisão,
+        capazes de interpretar uma pontuação de risco ao lado da avaliação clínica.
+  \item \textbf{Estudantes e pesquisadores} de aprendizado de máquina e de saúde pública,
+        interessados na metodologia e nas limitações do modelo.
+\end{itemize}
+O modelo não se destina ao público geral nem às próprias gestantes, e não foi construído com
+a robustez exigida por um sistema clínico em produção.
+
+% Contextos que o modelo parece cobrir, mas para os quais não foi projetado.
+% Funciona como um rótulo de aviso; indique alternativas quando possível.
+\subsection{Usos fora do escopo}
+\begin{itemize}
+  \item \textbf{Decisão automática, sem revisão humana}, de quem recebe ou deixa de receber
+        cuidado. Com o limiar padrão de 0,5, o modelo sinaliza só 16\% dos bebês de baixo
+        peso do conjunto de teste.
+  \item \textbf{Restringir ou negar acesso a cuidado, benefícios, seguros ou emprego} com base
+        no risco estimado: o modelo usa atributos socioeconômicos e reproduziria desigualdades.
+  \item \textbf{Diagnóstico individual ou estimativa do peso ao nascer:} o modelo dá uma
+        pontuação de risco binário, não estima o peso em gramas, e separa os grupos só
+        parcialmente.
+  \item \textbf{Substituir a estratificação de risco gestacional} feita pelos protocolos
+        clínicos do Ministério da Saúde, que usam exames e informações que o modelo não vê.
+  \item \textbf{Outros estados, outros anos ou outras populações} sem nova validação.
+  \item \textbf{Predição a partir de informações do parto} (idade gestacional, tipo de parto,
+        Apgar): elas foram excluídas de propósito, por vazamento, e o modelo não as aceita.
+\end{itemize}

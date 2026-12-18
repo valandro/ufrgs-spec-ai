@@ -1,0 +1,45 @@
+% ----------------------------------------------------------------------------
+% Pacotes
+% ----------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[style=authoryear,backend=biber,maxcitenames=2]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\addbibresource{referencias.bib}
+
+% ----------------------------------------------------------------------------
+% Aparência
+% ----------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.2em}
+
+% ----------------------------------------------------------------------------
+% Macros
+% ----------------------------------------------------------------------------
+% Marca de conteúdo a preencher (vermelho no PDF)
+\newcommand{\pendente}[1][a preencher]{\textcolor{red!70!black}{\textbf{[#1]}}}
+% Nome de variável/coluna do dataset, aceita "_" (ex.: \var{BAIXO_PESO})
+\newcommand{\var}[1]{\texttt{\detokenize{#1}}}
+% Título do model card (definido em secoes/00-identificacao.tex)
+\newcommand{\titulomodelo}{\pendente[Nome do modelo ou tarefa resolvida]}
