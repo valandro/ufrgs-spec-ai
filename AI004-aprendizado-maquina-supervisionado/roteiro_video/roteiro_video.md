@@ -1,7 +1,7 @@
 # Roteiro do vídeo — Entrega Final IA004
 
-**Duração alvo:** 4min51s, com 9 segundos de folga para o limite de 5 minutos.
-**Fala:** cerca de 679 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min51s. Os tempos das cenas abaixo foram calculados nesse ritmo.
+**Duração alvo:** 4min53s, com 7 segundos de folga para o limite de 5 minutos.
+**Fala:** cerca de 683 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min53s. Os tempos das cenas abaixo foram calculados nesse ritmo.
 **Prints:** a pasta `prints/` tem as saídas do notebook já executado. Também dá para gravar a tela do próprio notebook rolando até cada célula. Os prints servem de guia do que mostrar.
 
 | Cena | Tempo | Assunto | Item do enunciado |
@@ -10,11 +10,11 @@
 | 1 | 0:15–0:55 | O problema e o desbalanceamento | Contexto |
 | 2 | 0:55–1:24 | A entrega parcial | Base da final |
 | 3 | 1:24–1:52 | Pipeline sem vazamento | Pipeline anti-leakage (20%) |
-| 4 | 1:52–2:25 | Seleção de atributos | Seleção com ≥ 2 métodos (15%) |
-| 5 | 2:25–2:58 | Comparação de algoritmos | ≥ 5 algoritmos + Friedman + teste pareado (15%) |
-| 6 | 2:58–3:25 | Otimização | Otimização por CV dentro do Pipeline (20%) |
-| 7 | 3:25–4:19 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
-| 8 | 4:19–4:51 | Grupos, limites e fechamento | Model card + dashboard (bônus) |
+| 4 | 1:52–2:28 | Seleção de atributos | Seleção com ≥ 2 métodos (15%) |
+| 5 | 2:28–3:02 | Comparação de algoritmos | ≥ 5 algoritmos + Friedman + teste pareado (15%) |
+| 6 | 3:02–3:28 | Otimização | Otimização por CV dentro do Pipeline (20%) |
+| 7 | 3:28–4:21 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
+| 8 | 4:21–4:53 | Grupos, limites e fechamento | Model card + dashboard (bônus) |
 
 ---
 
@@ -61,7 +61,7 @@
 
 ---
 
-## Cena 4 — Seleção de atributos (1:52–2:25)
+## Cena 4 — Seleção de atributos (1:52–2:28)
 
 ![Rankings dos três métodos](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/07_final_rankings.png)
 ![Listas testadas por CV](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/08_final_selecao_cv.png)
@@ -69,33 +69,33 @@
 
 **Mostrar:** o gráfico de postos (seção 2.4) e as três linhas de Spearman. Na tabela da 2.5, apontar as linhas "RFE 13" e "RFE 9" (−0,026). Fechar na decisão da 2.6.
 
-> Para a seleção, usei três métodos de famílias diferentes, porque cada um enxerga os atributos de um jeito. A Mutual Information avalia um atributo por vez. A Random Forest mede o uso conjunto. O RFE retreina o modelo a cada eliminação, com pesos balanceados para a classe rara. Testei listas de 13 e de 9 atributos, com os rankings refeitos dentro dos folds. As de 9 perderam desempenho e, pela regra definida antes, venceu o RFE com 13.
+> Usei três métodos de seleção de famílias diferentes, porque cada um enxerga os atributos de um jeito. A Mutual Information avalia um atributo por vez. A Random Forest mede o uso conjunto. O RFE retreina o modelo a cada eliminação, com pesos balanceados para a classe rara. Testei listas de 13 e de 9 atributos, com os rankings refeitos dentro dos folds. As de 9 perderam desempenho e, pela regra definida antes, o RFE com 13 venceu e virou a primeira etapa do Pipeline.
 
 ---
 
-## Cena 5 — Comparação de algoritmos (2:25–2:58)
+## Cena 5 — Comparação de algoritmos (2:28–3:02)
 
 ![Comparação dos 7 modelos](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/11_final_comparacao.png)
 ![Friedman e Wilcoxon](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/12_final_friedman.png)
 
 **Mostrar:** na tabela da 4.1, as colunas Acurácia (todas perto de 0,91) e AUC-ROC, e depois a coluna "AUC Treino" da Random Forest (0,9968). Em seguida, o resultado dos testes da 4.2.
 
-> Depois comparei sete algoritmos em validação cruzada com 10 folds. Usei 10, e não 5, porque com só 5 pares o Wilcoxon nunca chega a p menor que 0,05. O Gradient Boosting liderou, com AUC de 0,656. O Friedman testa primeiro se todos são equivalentes, o que evita 21 comparações par a par e diferenças achadas por acaso. Ele rejeitou a equivalência. Depois, o Wilcoxon confirmou o Gradient Boosting acima do AdaBoost, com p de 0,006.
+> Com o RFE na frente, comparei sete algoritmos em validação cruzada com 10 folds. Usei 10, e não 5, porque com só 5 pares o Wilcoxon nunca chega a p menor que 0,05. O Gradient Boosting liderou, com AUC de 0,656. O Friedman testa primeiro se todos são equivalentes, o que evita 21 comparações par a par e diferenças achadas por acaso. Ele rejeitou a equivalência. Depois, o Wilcoxon confirmou o Gradient Boosting acima do AdaBoost, com p de 0,006.
 
 ---
 
-## Cena 6 — Otimização (2:58–3:25)
+## Cena 6 — Otimização (3:02–3:28)
 
 ![Busca](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/13_final_busca_codigo.png)
 ![Resultado da busca](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/14_final_busca_resultado.png)
 
 **Mostrar:** o `param_dist` com `selector__k` e o `RandomizedSearchCV` sobre `pipelines[melhor_nome]`. No resultado, apontar `selector__k: 15` e a AUC de 0,6563.
 
-> Na otimização, usei busca aleatória, que cobre melhor o espaço que uma grade com o mesmo número de tentativas: 20 combinações e 5 folds, sempre sobre o pipeline inteiro. O número de atributos entrou como hiperparâmetro, e a busca manteve os 15. A seleção não ajudou, e o ganho foi pequeno: de 0,6555 para 0,6563. O sinal desses dados é fraco e está espalhado.
+> Na otimização, usei busca aleatória, que cobre o espaço melhor que uma grade de mesmo custo: 20 combinações e 5 folds, sempre sobre o pipeline inteiro. O número de atributos entrou como hiperparâmetro, e a busca manteve os 15. A seleção não ajudou, e o ganho foi pequeno: de 0,6555 para 0,6563. O sinal desses dados é fraco e está espalhado.
 
 ---
 
-## Cena 7 — Avaliação única no teste (3:25–4:19)
+## Cena 7 — Avaliação única no teste (3:28–4:21)
 
 ![Limiar escolhido no treino](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/15_final_limiar_oof.png)
 ![Teste](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/16_final_teste.png)
@@ -104,13 +104,13 @@
 
 **Mostrar:** na 6.1, a frase "o teste ainda não foi usado". Na 6.2, as três métricas do teste. Na 6.3, a tabela de treino, validação e teste. Na 6.4, apontar a curva de calibração sobre a diagonal. Na ressalva do F1, apontar na curva PR os dois pontos (o cinza do 0,5 e o losango laranja do 0,129) e mostrar com o cursor que um limiar menor anda para a direita: mais recall, menos precisão.
 
-> Antes de abrir o teste, escolhi o limiar de decisão no próprio treino, com probabilidades fora do fold; escolher olhando o teste seria vazamento. O limiar de maior F1 foi 0,129. No teste, avaliado uma única vez, a AUC foi de 0,661, próxima da validação: sem overfitting. A PR-AUC, que foca a classe rara, foi de 0,28, quase o triplo do acaso. O Brier, que mede se as probabilidades são confiáveis, foi 10% melhor que prever sempre a média. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros, e perder um bebê de baixo peso é pior. Num uso real, o limiar viria da capacidade da rede de saúde.
+> Antes do teste, escolhi o limiar de decisão no próprio treino, com probabilidades fora do fold; escolher olhando o teste seria vazamento. O limiar de maior F1 foi 0,129. No teste, avaliado uma única vez, a AUC foi de 0,661, próxima da validação: sem overfitting. A PR-AUC, que foca a classe rara, foi de 0,28, quase o triplo do acaso. O Brier, que mede se as probabilidades são confiáveis, foi 10% melhor que prever sempre a média. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros, e perder um bebê de baixo peso é pior. Num uso real, o limiar viria da capacidade da rede de saúde.
 
 *Reserva:* [19_final_matrizes.png](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/19_final_matrizes.png), com as matrizes de confusão nos dois limiares.
 
 ---
 
-## Cena 8 — Grupos, limites e fechamento (4:19–4:51)
+## Cena 8 — Grupos, limites e fechamento (4:21–4:53)
 
 ![Desempenho por grupo](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/20_final_grupos.png)
 
