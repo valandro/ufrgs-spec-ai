@@ -1,33 +1,42 @@
 # Roteiro do vídeo — Entrega Final IA004
 
-**Duração alvo:** 4min45s, com 15 segundos de folga para o limite de 5 minutos.
-**Fala:** cerca de 668 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min46s. Os tempos das cenas abaixo foram calculados nesse ritmo.
+**Duração alvo:** 4min51s, com 9 segundos de folga para o limite de 5 minutos.
+**Fala:** cerca de 679 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min51s. Os tempos das cenas abaixo foram calculados nesse ritmo.
 **Prints:** a pasta `prints/` tem as saídas do notebook já executado. Também dá para gravar a tela do próprio notebook rolando até cada célula. Os prints servem de guia do que mostrar.
 
 | Cena | Tempo | Assunto | Item do enunciado |
 |---|---|---|---|
-| 1 | 0:00–0:30 | O problema e o desbalanceamento | Contexto |
-| 2 | 0:30–1:05 | A entrega parcial | Base da final |
-| 3 | 1:05–1:35 | Pipeline sem vazamento | Pipeline anti-leakage (20%) |
-| 4 | 1:35–2:15 | Seleção de atributos | Seleção com ≥ 2 métodos (15%) |
-| 5 | 2:15–2:40 | Comparação de algoritmos | ≥ 5 algoritmos + Friedman + teste pareado (15%) |
-| 6 | 2:40–3:10 | Otimização | Otimização por CV dentro do Pipeline (20%) |
-| 7 | 3:10–4:10 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
-| 8 | 4:10–4:45 | Grupos, limites e fechamento | Model card + dashboard (bônus) |
+| 0 | 0:00–0:15 | Abertura: quem apresenta e o que vem | — |
+| 1 | 0:15–0:55 | O problema e o desbalanceamento | Contexto |
+| 2 | 0:55–1:24 | A entrega parcial | Base da final |
+| 3 | 1:24–1:52 | Pipeline sem vazamento | Pipeline anti-leakage (20%) |
+| 4 | 1:52–2:25 | Seleção de atributos | Seleção com ≥ 2 métodos (15%) |
+| 5 | 2:25–2:58 | Comparação de algoritmos | ≥ 5 algoritmos + Friedman + teste pareado (15%) |
+| 6 | 2:58–3:25 | Otimização | Otimização por CV dentro do Pipeline (20%) |
+| 7 | 3:25–4:19 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
+| 8 | 4:19–4:51 | Grupos, limites e fechamento | Model card + dashboard (bônus) |
 
 ---
 
-## Cena 1 — O problema (0:00–0:42)
+## Cena 0 — Abertura (0:00–0:15)
+
+**Mostrar:** a primeira célula do notebook final, com o título e o seu nome. Se for gravar com câmera, este é o momento de aparecer.
+
+> Olá, sou Lucas Valandro da Rocha, e este é meu trabalho final de Aprendizado de Máquina Supervisionado, da especialização em IA Avançada da UFRGS. Vou da entrega parcial ao modelo final, explicando cada decisão.
+
+---
+
+## Cena 1 — O problema (0:15–0:55)
 
 ![Distribuição do alvo](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/01_parcial_alvo.png)
 
 **Mostrar:** parcial, seção 1 (distribuição do alvo). Apontar a barra laranja de 9,9% e a linha "Acurácia de um modelo trivial: 90.1%".
 
-> A pergunta deste trabalho: com informações do pré-natal, dá para estimar o risco de um bebê nascer com menos de 2.500 gramas? Usei os 112 mil nascimentos de 2024 de mães residentes no Rio Grande do Sul, do SINASC. Só 9,9% são de baixo peso: um modelo que diga sempre "peso adequado" acerta 90% sem aprender nada. Por isso a acurácia não serve. A métrica principal é a AUC-ROC, porque mede se o modelo coloca os casos de risco à frente dos outros, sem depender de um limiar. É o que uma triagem precisa: decidir quem acompanhar primeiro.
+> A pergunta deste trabalho: com informações do pré-natal, dá para estimar o risco de um bebê nascer com menos de 2.500 gramas? Usei os 112 mil nascimentos de 2024 do SINASC no Rio Grande do Sul. Só 9,9% são de baixo peso: um modelo que diga sempre "peso adequado" acerta 90% sem aprender nada. Por isso a acurácia não serve. A métrica principal é a AUC-ROC, porque mede se o modelo coloca os casos de risco à frente dos outros, sem depender de um limiar. É o que uma triagem precisa: decidir quem acompanhar primeiro.
 
 ---
 
-## Cena 2 — A entrega parcial (0:42–1:11)
+## Cena 2 — A entrega parcial (0:55–1:24)
 
 ![Limpeza](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/02_parcial_limpeza.png)
 ![Split](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/03_parcial_split.png)
@@ -41,18 +50,18 @@
 
 ---
 
-## Cena 3 — Pipeline sem vazamento (1:11–1:43)
+## Cena 3 — Pipeline sem vazamento (1:24–1:52)
 
 ![Pipeline](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/06_final_pipeline.png)
 ![Cada fold escolhe seus atributos](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/10_final_folds.png)
 
 **Mostrar:** a função `make_full_pipeline` (seção 3.2). Destacar as três etapas e a docstring "recebe o X_train ORIGINAL". Depois a seção 3.3, com um fold por linha.
 
-> Na entrega final, levei tudo para dentro de um Pipeline: seleção de atributos, pré-processamento e classificador. Isso importa porque a mediana, a padronização e a escolha de atributos também aprendem com os dados. Feitas no treino inteiro, elas veriam as linhas de validação de cada fold, e a AUC ficaria otimista. Dentro do Pipeline, cada etapa é refeita só com o treino do fold. Aqui dá para ver cada fold escolhendo os próprios atributos.
+> Na entrega final, levei tudo para dentro de um Pipeline: seleção de atributos, pré-processamento e classificador. Isso importa porque a mediana, a padronização e a escolha de atributos também aprendem com os dados. Feitas no treino inteiro, elas veriam as linhas de validação de cada fold, e a AUC ficaria otimista. Dentro do Pipeline, cada etapa é refeita só com o treino do fold.
 
 ---
 
-## Cena 4 — Seleção de atributos (1:43–2:16)
+## Cena 4 — Seleção de atributos (1:52–2:25)
 
 ![Rankings dos três métodos](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/07_final_rankings.png)
 ![Listas testadas por CV](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/08_final_selecao_cv.png)
@@ -64,7 +73,7 @@
 
 ---
 
-## Cena 5 — Comparação de algoritmos (2:16–2:49)
+## Cena 5 — Comparação de algoritmos (2:25–2:58)
 
 ![Comparação dos 7 modelos](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/11_final_comparacao.png)
 ![Friedman e Wilcoxon](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/12_final_friedman.png)
@@ -75,7 +84,7 @@
 
 ---
 
-## Cena 6 — Otimização (2:49–3:16)
+## Cena 6 — Otimização (2:58–3:25)
 
 ![Busca](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/13_final_busca_codigo.png)
 ![Resultado da busca](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/14_final_busca_resultado.png)
@@ -86,7 +95,7 @@
 
 ---
 
-## Cena 7 — Avaliação única no teste (3:16–4:11)
+## Cena 7 — Avaliação única no teste (3:25–4:19)
 
 ![Limiar escolhido no treino](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/15_final_limiar_oof.png)
 ![Teste](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/16_final_teste.png)
@@ -95,19 +104,19 @@
 
 **Mostrar:** na 6.1, a frase "o teste ainda não foi usado". Na 6.2, as três métricas do teste. Na 6.3, a tabela de treino, validação e teste. Na 6.4, apontar a curva de calibração sobre a diagonal. Na ressalva do F1, apontar na curva PR os dois pontos (o cinza do 0,5 e o losango laranja do 0,129) e mostrar com o cursor que um limiar menor anda para a direita: mais recall, menos precisão.
 
-> Antes de abrir o teste, escolhi o limiar de decisão no próprio treino, com probabilidades fora do fold; escolher olhando o teste seria vazamento. O limiar de maior F1 foi 0,129. Então avaliei o teste, uma única vez. A AUC foi de 0,661, em linha com a validação: sem overfitting. A PR-AUC, que foca a classe rara, foi de 0,28, quase o triplo do acaso. O Brier, que mede se as probabilidades são confiáveis, foi 10% melhor que prever sempre a média. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros, e perder um bebê de baixo peso é pior. Num uso real, o limiar viria da capacidade da rede de saúde.
+> Antes de abrir o teste, escolhi o limiar de decisão no próprio treino, com probabilidades fora do fold; escolher olhando o teste seria vazamento. O limiar de maior F1 foi 0,129. No teste, avaliado uma única vez, a AUC foi de 0,661, próxima da validação: sem overfitting. A PR-AUC, que foca a classe rara, foi de 0,28, quase o triplo do acaso. O Brier, que mede se as probabilidades são confiáveis, foi 10% melhor que prever sempre a média. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros, e perder um bebê de baixo peso é pior. Num uso real, o limiar viria da capacidade da rede de saúde.
 
 *Reserva:* [19_final_matrizes.png](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/19_final_matrizes.png), com as matrizes de confusão nos dois limiares.
 
 ---
 
-## Cena 8 — Grupos, limites e fechamento (4:11–4:46)
+## Cena 8 — Grupos, limites e fechamento (4:19–4:51)
 
 ![Desempenho por grupo](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/20_final_grupos.png)
 
 **Mostrar:** na tabela por grupo, apontar primeiro as linhas de raça/cor (branca, parda, preta) e depois "única" (AUC 0,597) e "dupla" (taxa 0,657, recall 1,000). Se der tempo, 3 segundos do dashboard rodando.
 
-> Por grupo, o modelo não é pior para mães pretas e pardas; ele até deixa passar menos casos de mães pretas. A principal limitação está no tipo de gravidez: os gêmeos têm 66% de baixo peso, e o modelo sinaliza todos. Nas gestações únicas, 97% dos nascimentos, a AUC cai para 0,60. O teto de 0,66 vem dos dados: o SINASC não tem pressão arterial, tabagismo nem estado nutricional da mãe. O modelo, o model card e o dashboard estão no repositório.
+> Por grupo, o modelo não é pior para mães pretas e pardas. A principal limitação está no tipo de gravidez: os gêmeos têm 66% de baixo peso, e o modelo sinaliza todos. Nas gestações únicas, 97% dos nascimentos, a AUC cai para 0,60. O teto de 0,66 vem dos dados: o SINASC não tem pressão arterial, tabagismo nem estado nutricional da mãe. O modelo, o model card e o dashboard estão no repositório. Obrigado!
 
 ---
 
