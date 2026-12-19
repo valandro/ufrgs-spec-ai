@@ -1,7 +1,7 @@
 # Roteiro do vídeo — Entrega Final IA004
 
-**Duração alvo:** 4min53s, com 7 segundos de folga para o limite de 5 minutos.
-**Fala:** cerca de 683 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min53s. Os tempos das cenas abaixo foram calculados nesse ritmo.
+**Duração alvo:** 4min51s, com 8 segundos de folga para o limite de 5 minutos.
+**Fala:** cerca de 680 palavras. Em ritmo de apresentação (140 palavras por minuto), dá por volta de 4min51s. Os tempos das cenas abaixo foram calculados nesse ritmo.
 **Prints:** a pasta `prints/` tem as saídas do notebook já executado. Também dá para gravar a tela do próprio notebook rolando até cada célula. Os prints servem de guia do que mostrar.
 
 | Cena | Tempo | Assunto | Item do enunciado |
@@ -13,8 +13,9 @@
 | 4 | 1:52–2:28 | Seleção de atributos | Seleção com ≥ 2 métodos (15%) |
 | 5 | 2:28–3:02 | Comparação de algoritmos | ≥ 5 algoritmos + Friedman + teste pareado (15%) |
 | 6 | 3:02–3:28 | Otimização | Otimização por CV dentro do Pipeline (20%) |
-| 7 | 3:28–4:21 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
-| 8 | 4:21–4:53 | Grupos, limites e fechamento | Model card + dashboard (bônus) |
+| 7 | 3:28–4:06 | Avaliação única no teste e limiar | Teste usado uma vez + calibração com Brier (bônus) |
+| 8 | 4:06–4:33 | Grupos e limites | Model card + dashboard (bônus) |
+| 9 | 4:33–4:51 | Conclusão do projeto | Fechamento |
 
 ---
 
@@ -95,34 +96,42 @@
 
 ---
 
-## Cena 7 — Avaliação única no teste (3:28–4:21)
+## Cena 7 — Avaliação única no teste (3:28–4:06)
 
 ![Limiar escolhido no treino](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/15_final_limiar_oof.png)
 ![Teste](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/16_final_teste.png)
 ![Overfitting](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/17_final_overfitting.png)
 ![Curvas e calibração](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/18_final_curvas.png)
 
-**Mostrar:** na 6.1, a frase "o teste ainda não foi usado". Na 6.2, as três métricas do teste. Na 6.3, a tabela de treino, validação e teste. Na 6.4, apontar a curva de calibração sobre a diagonal. Na ressalva do F1, apontar na curva PR os dois pontos (o cinza do 0,5 e o losango laranja do 0,129) e mostrar com o cursor que um limiar menor anda para a direita: mais recall, menos precisão.
+**Mostrar:** na 6.1, a frase "o teste ainda não foi usado". Na 6.2, a AUC e o Brier do teste. Na 6.3, a tabela de treino, validação e teste. Na 6.4, apontar a curva de calibração sobre a diagonal. Na ressalva do F1, apontar na curva PR os dois pontos (o cinza do 0,5 e o losango laranja do 0,129) e mostrar com o cursor que um limiar menor anda para a direita: mais recall, menos precisão.
 
-> Antes do teste, escolhi o limiar de decisão no próprio treino, com probabilidades fora do fold; escolher olhando o teste seria vazamento. O limiar de maior F1 foi 0,129. No teste, avaliado uma única vez, a AUC foi de 0,661, próxima da validação: sem overfitting. A PR-AUC, que foca a classe rara, foi de 0,28, quase o triplo do acaso. O Brier, que mede se as probabilidades são confiáveis, foi 10% melhor que prever sempre a média. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros, e perder um bebê de baixo peso é pior. Num uso real, o limiar viria da capacidade da rede de saúde.
+> Escolhi o limiar no próprio treino, com probabilidades fora do fold, para não olhar o teste: 0,129, o de maior F1. No teste, usado uma única vez, a AUC foi de 0,661, próxima da validação: sem overfitting. O Brier foi 10% melhor que prever sempre a média, então as probabilidades são confiáveis. Com 0,129, o recall sobe de 16% para 25%, e a precisão cai de 66% para 32%. Mas o F1 pesa igual os dois erros; num uso real, o limiar viria da capacidade da rede de saúde.
 
 *Reserva:* [19_final_matrizes.png](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/19_final_matrizes.png), com as matrizes de confusão nos dois limiares.
 
 ---
 
-## Cena 8 — Grupos, limites e fechamento (4:21–4:53)
+## Cena 8 — Grupos e limites (4:06–4:33)
 
 ![Desempenho por grupo](https://raw.githubusercontent.com/valandro/ufrgs-spec-ai/main/AI004-aprendizado-maquina-supervisionado/roteiro_video/prints/20_final_grupos.png)
 
 **Mostrar:** na tabela por grupo, apontar primeiro as linhas de raça/cor (branca, parda, preta) e depois "única" (AUC 0,597) e "dupla" (taxa 0,657, recall 1,000). Se der tempo, 3 segundos do dashboard rodando.
 
-> Por grupo, o modelo não é pior para mães pretas e pardas. A principal limitação está no tipo de gravidez: os gêmeos têm 66% de baixo peso, e o modelo sinaliza todos. Nas gestações únicas, 97% dos nascimentos, a AUC cai para 0,60. O teto de 0,66 vem dos dados: o SINASC não tem pressão arterial, tabagismo nem estado nutricional da mãe. O modelo, o model card e o dashboard estão no repositório. Obrigado!
+> Por grupo, o modelo não é pior para mães pretas e pardas. A principal limitação está no tipo de gravidez: os gêmeos têm 66% de baixo peso, e o modelo sinaliza todos. Nas gestações únicas, 97% dos nascimentos, a AUC cai para 0,60. O teto de 0,66 vem dos dados: o SINASC não tem pressão arterial, tabagismo nem estado nutricional da mãe.
+
+---
+
+## Cena 9 — Conclusão (4:33–4:51)
+
+**Mostrar:** a primeira página do model card em PDF ou o dashboard aberto. Se gravar com câmera, voltar a aparecer.
+
+> Concluindo: o modelo final é um Gradient Boosting num Pipeline sem vazamento, com AUC de 0,66 no teste e probabilidades calibradas. Serve para ordenar gestantes numa triagem, não para decidir sozinho. O modelo, o model card e o dashboard estão no repositório. Obrigado!
 
 ---
 
 ## Antes de gravar
 
-- [ ] Ler as falas em voz alta com cronômetro. Se passar de 4min50s, corte primeiro a última frase da cena 6 ("É um resultado honesto...") e depois a frase da PR-AUC na cena 7.
+- [ ] Ler as falas em voz alta com cronômetro. Se passar de 4min55s, corte primeiro a última frase da cena 6 ("O sinal desses dados é fraco e está espalhado.") e depois o trecho "e a precisão cai de 66% para 32%" da cena 7.
 - [ ] Deixar o notebook aberto e já executado (os números das falas são os desta execução).
 - [ ] Ampliar a fonte do Jupyter (Cmd +) para as tabelas ficarem legíveis no vídeo.
 - [ ] Se for mostrar o dashboard, deixá-lo aberto antes, em outra aba.
